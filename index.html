@@ -363,6 +363,54 @@
     font-size: 0.95rem; font-weight: 300; line-height: 1.65;
     color: var(--grey-light); margin-top: 0.5rem;
   }
+  .concert-featured {
+    display: grid; grid-template-columns: 240px 1fr;
+    gap: 2rem; align-items: start;
+    padding: 1.8rem; margin-bottom: 1.5rem;
+    border: 1px solid var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+  .concert-poster {
+    position: relative; margin: 0;
+    aspect-ratio: 2 / 3; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: var(--ink-soft);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .concert-poster img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .concert-poster-ph {
+    font-family: var(--font-ui);
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); padding: 1rem;
+  }
+  .concert-featured-tag {
+    font-family: var(--font-ui);
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .concert-featured .concert-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem; letter-spacing: 0.05em; margin-bottom: 0.8rem;
+  }
+  .concert-when {
+    font-family: var(--font-body);
+    font-size: 1.15rem; color: var(--warm-white); margin-bottom: 0.4rem;
+  }
+  .concert-price {
+    font-family: var(--font-body);
+    font-size: 1rem; color: var(--grey-light); margin-top: 1rem;
+    padding-top: 1rem; border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .concert-price strong { color: var(--gold-light); font-weight: 600; }
+  @media (max-width: 600px) {
+    .concert-featured { grid-template-columns: 1fr; padding: 1.2rem; }
+    .concert-poster { max-width: 260px; margin: 0 auto; }
+  }
+
   .concerts-note {
     margin-top: 2rem;
     font-family: var(--font-body); font-size: 0.95rem;
@@ -739,6 +787,21 @@ Přijď se podívat na naši zkoušku nebo nás kontaktuj – rádi tě uvidíme
         </p>
       </div>
       <div class="concert-list">
+
+        <!-- Plakát: Vánoční koncert -->
+        <div class="concert-featured reveal">
+          <figure class="concert-poster">
+            <span class="concert-poster-ph">Plakát</span>
+            <img src="images/VK1912.jpg" alt="Plakát – Vánoční koncert, 19. 12. 2026" loading="lazy" onerror="this.style.display='none'">
+          </figure>
+          <div class="concert-info">
+            <div class="concert-featured-tag">Nejbližší koncert</div>
+            <div class="concert-title">Vánoční koncert</div>
+            <div class="concert-when">Sobota 19. 12. 2026 · 17:00</div>
+            <div class="concert-venue">Kulturní dům Na Rybníčku · Opava</div>
+            <p class="concert-price">Vstupné <strong>250 Kč</strong> – v předprodeji (Sluna) i na místě.</p>
+          </div>
+        </div>
 
         <div class="concert-item reveal">
           <div class="concert-date-box">
